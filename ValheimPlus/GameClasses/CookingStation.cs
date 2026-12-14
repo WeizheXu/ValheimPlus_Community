@@ -123,7 +123,7 @@ namespace ValheimPlus.GameClasses
             private static void Postfix(CookingStation __instance)
             {
                 if (!__instance.m_useFuel || !InfiniteFuel(__instance.m_name) ||
-                    __instance.m_nview?.IsValid() != true) return;
+                    __instance.m_nview?.IsValid() != true || !__instance.m_nview.IsOwner()) return;
                 __instance.SetFuel(__instance.m_maxFuel);
             }
         }
@@ -131,7 +131,7 @@ namespace ValheimPlus.GameClasses
         [HarmonyPatch(typeof(CookingStation), nameof(CookingStation.UpdateFuel))]
         public static class CookingStation_UpdateFuel_Patch
         {
-            // If stay-at-max-fuel mode, fuel is set to max in Awake,
+            // In stay-at-max-fuel mode, the owner refills fuel before UpdateCooking,
             // so simply always pass a time delta of 0 so calculated fuel usage is also 0.
             [UsedImplicitly]
             private static void Prefix(CookingStation __instance, ref float dt)
@@ -149,8 +149,17 @@ namespace ValheimPlus.GameClasses
             [UsedImplicitly]
             private static void Prefix(CookingStation __instance)
             {
-                if (!__instance.m_useFuel || !AutoFuel(__instance.m_name) ||
-                    __instance.m_nview?.IsValid() != true) return;
+                if (!__instance.m_useFuel || __instance.m_nview?.IsValid() != true ||
+                    !__instance.m_nview.IsOwner()) return;
+
+                // Refill on the owner every tick so live config changes and ownership
+                // transfers also work when the station was previously empty.
+                if (InfiniteFuel(__instance.m_name))
+                {
+                    __instance.SetFuel(__instance.m_maxFuel);
+                    return;
+                }
+                if (!AutoFuel(__instance.m_name)) return;
 
                 // Only check every second:
                 var stopwatch = GameObjectAssistant.GetStopwatch(__instance.gameObject);
@@ -279,7 +288,8 @@ namespace ValheimPlus.GameClasses
                     !CookingStationFuel.IgnorePrivateAreaCheck(__instance.m_name));
 
                 if (hasDoneItem) DepositDoneItems(__instance, nearbyChests);
-                if (canFillSlot) AddCookableItemsFromChests(__instance, nearbyChests);
+                if (autoCook && __instance.GetFreeSlot() != -1)
+                    AddCookableItemsFromChests(__instance, nearbyChests);
             }
         }
 
@@ -330,9 +340,17 @@ namespace ValheimPlus.GameClasses
         {
             if (nearbyChests.Count == 0) return false;
 
-            ZNetView.m_forceDisableInit = true;
-            GameObject itemObject = Object.Instantiate(itemPrefab);
-            ZNetView.m_forceDisableInit = false;
+            bool previousForceDisableInit = ZNetView.m_forceDisableInit;
+            GameObject itemObject;
+            try
+            {
+                ZNetView.m_forceDisableInit = true;
+                itemObject = Object.Instantiate(itemPrefab);
+            }
+            finally
+            {
+                ZNetView.m_forceDisableInit = previousForceDisableInit;
+            }
 
             try
             {

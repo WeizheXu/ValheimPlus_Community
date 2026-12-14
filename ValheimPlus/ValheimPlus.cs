@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -25,15 +25,15 @@ namespace ValheimPlus
     public class ValheimPlusPlugin : BaseUnityPlugin
     {
         internal const string ValheimPlusGuid = "org.bepinex.plugins.valheim_plus";
-        private const string ValheimPlusName = "Valheim Plus";
+        private const string ValheimPlusName = "Valheim Plus Community";
 
         // Version used when numeric is required (assembly info, System.Version parsing).
         // Major.Minor.Patch.0: the fourth part only exists for System.Version and stays 0.
-        public const string NumericVersion = "10.4.0.0";
+        public const string NumericVersion = "10.5.0.0";
 
         // Extra version, like alpha/beta/rc/stable. Can leave blank if a stable release.
         // Must start with `-` or be blank.
-        private const string VersionExtra = "";
+        private const string VersionExtra = "-community.1";
 
         // Version used when numeric is NOT required (bepinex, Logging, config file lookup)
         public const string FullVersion = NumericVersion + VersionExtra;
@@ -45,7 +45,7 @@ namespace ValheimPlus
         private static readonly GameVersion MinSupportedGameVersion = new(1, 0, 20);
 
         // The game version this version of V+ was compiled against.
-        private static readonly GameVersion TargetGameVersion = new(1, 0, 20);
+        private static readonly GameVersion TargetGameVersion = new(1, 0, 32);
 
         // Versions we know for sure will not work with this game version.
         // Useful if a PTB is active to exclude it from the stable release.
@@ -74,8 +74,8 @@ namespace ValheimPlus
         private static bool configLoaded;
 
         // Project Repository Info
-        public const string Repository = "https://github.com/Grantapher/ValheimPlus/releases/latest";
-        private const string ApiRepository = "https://api.github.com/repos/grantapher/valheimPlus/releases/latest";
+        public const string Repository = "https://github.com/WeizheXu/ValheimPlus_Community/releases/latest";
+        private const string ApiRepository = "https://api.github.com/repos/WeizheXu/ValheimPlus_Community/releases/latest";
 
 
         // Awake is called once when both the game and the plug-in are loaded
@@ -226,7 +226,7 @@ namespace ValheimPlus
                         "If you are using the PTB, you likely need to use the non-beta version of the game. " +
                         "Otherwise, the errors seen above likely will require the Valheim Plus mod to be updated. " +
                         "If a game update just came out for Valheim, this may take some time for the mod to be updated. " +
-                        "See https://github.com/Grantapher/ValheimPlus/blob/grantapher-development/COMPATIBILITY.md " +
+                        "See https://github.com/WeizheXu/ValheimPlus_Community/blob/main/FORK.md " +
                         "for what game versions are compatible with what mod versions.");
                 }
                 else
@@ -235,8 +235,8 @@ namespace ValheimPlus
                         $"Valheim Plus failed to apply patches. " +
                         $"Please ensure the game version ({Version.GetVersionString()}) is compatible with " +
                         $"the Valheim Plus version ({FullVersion}) at " +
-                        "https://github.com/Grantapher/ValheimPlus/blob/grantapher-development/COMPATIBILITY.md. " +
-                        "If it already is, please report a bug at https://github.com/Grantapher/ValheimPlus/issues.");
+                        "https://github.com/WeizheXu/ValheimPlus_Community/blob/main/FORK.md. " +
+                        "If it already is, please report a bug at https://github.com/WeizheXu/ValheimPlus_Community/issues.");
                 }
 
                 // rethrow, otherwise it may not be obvious to the user that patching failed
@@ -250,7 +250,7 @@ namespace ValheimPlus
                 $"This version of Valheim Plus ({FullVersion}) expects a minimum game version of " +
                 $"\"{MinSupportedGameVersion}\", but this game version is older at \"{Version.CurrentVersion}\". " +
                 "Please either update the Valheim game, or use an older version of Valheim Plus as per " +
-                "https://github.com/Grantapher/ValheimPlus/blob/grantapher-development/COMPATIBILITY.md.");
+                "https://github.com/WeizheXu/ValheimPlus_Community/blob/main/FORK.md.");
         }
 
         public static void UnpatchSelf()

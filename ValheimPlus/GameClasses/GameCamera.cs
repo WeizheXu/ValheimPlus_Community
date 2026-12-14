@@ -6,12 +6,14 @@ namespace ValheimPlus.GameClasses
     [HarmonyPatch(typeof(GameCamera), nameof(GameCamera.UpdateCameraShake))]
     public static class GameCamera_UpdateCameraShake_Patch
     {
+        /// <summary>Suppress all accumulated shake when the configured option is enabled.</summary>
         private static bool Prefix(GameCamera __instance)
         {
             if (!Configuration.Current.Player.IsEnabled || !Configuration.Current.Player.disableCameraShake)
                 return true;
 
             __instance.m_shakeIntensity = 0f;
+            // Skip the native update because it applies the accumulated shake to the camera.
             return false;
         }
     }

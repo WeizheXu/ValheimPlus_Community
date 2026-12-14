@@ -1,0 +1,7 @@
+{
+  "name": "ValheimPlus_Community",
+  "version_number": "10.5.0",
+  "website_url": "https://github.com/WeizheXu/ValheimPlus_Community",
+  "description": "Community fork of Valheim Plus with six integrated upstream PRs, oven automation and production fixes. Experimental co-op build.",
+  "dependencies": ["denikson-BepInExPack_Valheim-5.4.2360"]
+}

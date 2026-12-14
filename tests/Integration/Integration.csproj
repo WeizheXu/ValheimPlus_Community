@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="ValheimPlus"><HintPath>../../ValheimPlus/bin/Release/ValheimPlus.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>../../temp/game/valheim_Data/Managed/UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="assembly_valheim"><HintPath>../../temp/game/valheim_Data/Managed/assembly_valheim.dll</HintPath></Reference>
+    <Reference Include="assembly_utils"><HintPath>../../temp/game/valheim_Data/Managed/assembly_utils.dll</HintPath></Reference>
+    <Reference Include="0Harmony"><HintPath>../../packages/HarmonyX.2.10.0/lib/net45/0Harmony.dll</HintPath></Reference>
+    <Reference Include="BepInEx"><HintPath>../../temp/game/BepInEx/core/BepInEx.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

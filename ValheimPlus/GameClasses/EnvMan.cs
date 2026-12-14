@@ -270,6 +270,8 @@ namespace ValheimPlus.GameClasses
 
         private static Color ApplyBrightnessModifier(Color color, float multiplier)
         {
+            // Zero must be an exact no-op, including HDR values and alpha.
+            if (multiplier == 0f || float.IsNaN(multiplier) || float.IsInfinity(multiplier)) return color;
             Color.RGBToHSV(color, out var h, out var s, out var v);
             // Applied once to the original colour; negative values darken by the inverse.
             double perCall = Math.Sqrt(Math.Abs(multiplier)) * PerCallScale;
@@ -279,8 +281,11 @@ namespace ValheimPlus.GameClasses
                 scaleFunc = 1.0 / scaleFunc;
             }
 
-            v = Mathf.Clamp01(v * (float)scaleFunc);
-            return Color.HSVToRGB(h, s, v);
+            // Keep black black even if an extreme setting overflows the scale.
+            v = v <= 0f ? 0f : (float)Math.Min(1.0, v * scaleFunc);
+            Color result = Color.HSVToRGB(h, s, v);
+            result.a = color.a;
+            return result;
         }
     }
 

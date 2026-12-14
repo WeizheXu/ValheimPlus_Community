@@ -1,3 +1,9 @@
+# Valheim Plus Community
+
+Independent experimental fork of Grantapher's ValheimPlus, integrating all six upstream PRs open on December 14, 2026. Built against Valheim 1.0.32; in-game co-op validation is pending.
+
+Start with [fork review and build instructions](FORK.md) and [r2modman installation instructions](thunderstore/README.md). Use `bin/build-community.ps1` and `bin/package-community.ps1` for this fork. The inherited feature documentation follows; upstream support and publishing links below describe the original project.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/grantapher/ValheimPlus/main/logo.png" alt="ValheimPlus Logo"/>
 </p>
